@@ -42,12 +42,12 @@ const localizedProjects = projectsData.map(project => ({
   title: t(project.title, copy[project.slug]?.[0] ?? project.title),
   description: t(project.description, copy[project.slug]?.[1] ?? project.description),
   categoryLabel: categoryLabel(project.category),
+  presentation: projectsRaw.find(raw => raw.slug === project.slug)?.presentation,
 }));
 
 const projectsForScript = localizedProjects.map((p) => ({
   ...p,
   link: projectsRaw.find(raw => raw.slug === p.slug)?.link ?? projectsRaw.find(raw => raw.slug === p.slug)?.Link,
-  linkedin: projectsRaw.find(raw => raw.slug === p.slug)?.linkedin,
   showcase: projectsRaw.find(raw => raw.slug === p.slug)?.showcase,
   dashboard: projectsRaw.find(raw => raw.slug === p.slug)?.dashboard,
   featuredImage: p.featuredImage ? withBase(p.featuredImage) : p.featuredImage,
@@ -102,15 +102,20 @@ const projectsForScript = localizedProjects.map((p) => ({
 
     <!-- Grid -->
     <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      {localizedProjects.map((project, i) => (
-        <div
+      {localizedProjects.map((project, i) => {
+        const Card = project.presentation ? 'a' : 'div';
+        return (
+        <Card
           class={`project-card${project.backgroundImage ? ' has-bg' : ''}`}
           data-category={project.category}
           data-index={i}
           style={`--enter-delay: ${(i % 3) * 0.06}s;`}
-          role="button"
-          tabindex="0"
-          aria-label={`${t("Ver detalles de", "Open details for")} ${project.title}`}
+          href={project.presentation}
+          target={project.presentation ? '_blank' : undefined}
+          rel={project.presentation ? 'noopener noreferrer' : undefined}
+          role={project.presentation ? undefined : 'button'}
+          tabindex={project.presentation ? undefined : 0}
+          aria-label={`${project.presentation ? t("Ver presentación de", "View presentation for") : t("Ver detalles de", "Open details for")} ${project.title}`}
         >
           <!-- Float icon -->
           {project.colorIcon && (
@@ -163,14 +168,15 @@ const projectsForScript = localizedProjects.map((p) => ({
                 </div>
               )}
               <span class="project-open-hint ml-auto">
-                <span class="project-hint-text">{t("Abrir", "Open")}</span>
+                <span class="project-hint-text">{project.presentation ? t("Ver presentación", "View presentation") : t("Abrir", "Open")}</span>
                 <svg class="project-hint-arrow w-3 h-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" set:html={icons['external-link']} />
               </span>
             </div>
 
           </div>
-        </div>
-      ))}
+        </Card>
+        );
+      })}
     </div>
 
     <p id="projects-empty" class="hidden text-center text-sm mt-12 font-mono" style="color: var(--color-text-muted);">
@@ -208,7 +214,7 @@ const projectsForScript = localizedProjects.map((p) => ({
     const el = document.getElementById('projects-data') as HTMLElement | null;
     const projects: {
       title: string; company: string; category: string; categoryLabel: string; description: string;
-      tags: string[]; link: string; linkedin?: string; showcase?: string; dashboard?: string; icon: string;
+      tags: string[]; link: string; showcase?: string; dashboard?: string; icon: string;
       featuredImage?: string; backgroundImage?: string; colorIcon?: string;
     }[] = el ? JSON.parse(el.textContent ?? '[]') : [];
 
@@ -312,7 +318,7 @@ const projectsForScript = localizedProjects.map((p) => ({
       const secondaryLink = document.getElementById('project-modal-secondary-link') as HTMLAnchorElement;
       const secondaryText = document.getElementById('project-modal-secondary-text') as HTMLElement;
       const english = document.documentElement.lang === 'en';
-      const primaryUrl = p.showcase || p.link || p.linkedin;
+      const primaryUrl = p.showcase || p.link;
       const secondaryUrl = p.showcase ? p.link : p.dashboard;
 
       modalLink.style.display = primaryUrl ? 'flex' : 'none';
@@ -320,9 +326,7 @@ const projectsForScript = localizedProjects.map((p) => ({
         modalLink.href = primaryUrl;
         modalLinkTx.textContent = p.showcase
           ? (english ? 'View project on No Country' : 'Ver proyecto en No Country')
-          : p.linkedin
-            ? (english ? 'View projects on LinkedIn' : 'Ver proyectos en LinkedIn')
-            : (english ? 'View on GitHub' : 'Ver en GitHub');
+          : (english ? 'View on GitHub' : 'Ver en GitHub');
       } else {
         modalLink.removeAttribute('href');
       }
@@ -354,6 +358,7 @@ const projectsForScript = localizedProjects.map((p) => ({
     }
 
     cards.forEach(card => {
+      if (card instanceof HTMLAnchorElement) return;
       card.addEventListener('click', () => openModal(parseInt(card.dataset.index ?? '0', 10), card));
       card.addEventListener('keydown', (e: KeyboardEvent) => {
         if (e.key === 'Enter' || e.key === ' ') {
