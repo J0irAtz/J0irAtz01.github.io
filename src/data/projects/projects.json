@@ -29,6 +29,29 @@
     "link": "https://github.com/No-Country-simulation/No-Country-simulation-S07-26-Team-32-AI-Infrastructure_Backend"
   },
   {
+    "title": "Análisis exploratorio del catálogo de Netflix",
+    "slug": "netflix-catalog-analysis",
+    "category": "Business Analytics",
+    "tags": [
+      "Python",
+      "pandas",
+      "Matplotlib",
+      "IMDb"
+    ],
+    "description": "Analicé la duración de las películas por año de estreno en una muestra histórica del catálogo de Netflix. Crucé los títulos con IMDb para comparar calificaciones por género y documenté los límites de la muestra.",
+    "link": "https://github.com/J0irAtz/netflix-data-analisis"
+  },
+  {
+    "title": "Proyecto semestral empresarial · Antena KU",
+    "slug": "ku-antenna-tvmexiquense",
+    "category": "Mechatronics Engineering",
+    "tags": [
+      "PLC Siemens"
+    ],
+    "description": "Proyecto de Ingeniería Mecatrónica asociado con TvMexiquense, de enero a julio de 2023. Apoyé la supervisión de la instalación del tren de engranajes de la antena KU, desarrollé soluciones de automatización mecánica y realicé ajustes en un sistema de control con PLC Siemens.",
+    "linkedin": "https://www.linkedin.com/in/jair-eduardo-alfaro-ahuatzin-dataanalyst/details/projects/"
+  },
+  {
     "title": "Predicción de Churn y Retención",
     "slug": "model-fitness-churn",
     "category": "Machine Learning",

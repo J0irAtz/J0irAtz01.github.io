@@ -13,6 +13,7 @@
     { "label": "Todos", "value": "all" },
     { "label": "Machine Learning", "value": "Machine Learning" },
     { "label": "Business Analytics", "value": "Business Analytics" },
-    { "label": "Data Engineering", "value": "Data Engineering" }
+    { "label": "Data Engineering", "value": "Data Engineering" },
+    { "label": "Mechatronics Engineering", "value": "Mechatronics Engineering" }
   ]
 }

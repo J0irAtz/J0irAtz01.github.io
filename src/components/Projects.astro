@@ -19,6 +19,8 @@ const projectsData = featuredOnly
 
 const { t, local } = portfolioLocale(Astro.url.pathname);
 const copy: Record<string, [string, string]> = {
+  'netflix-catalog-analysis': ['Exploratory Analysis of the Netflix Catalog', 'I analyzed movie runtime by release year in a historical sample of the Netflix catalog. I matched titles with IMDb to compare ratings by genre and documented the limits of the sample.'],
+  'ku-antenna-tvmexiquense': ['Enterprise Semester Project: KU Antenna', 'Mechatronics engineering project associated with TvMexiquense, January to July 2023. I helped oversee the installation of the KU antenna gear train, developed mechanical automation solutions, and adjusted a Siemens PLC control system.'],
   'no-country-ai-infrastructure': ['AI Infrastructure Benchmark · No Country', 'As Team 32’s data analyst, I designed the PostgreSQL schema for the Benchmark and Calculator modules, documented parameterized SQL queries for the API, and defined the KPIs. For Demo Day, I prepared demo data in Python and visualized idle capacity, maturity levels, and estimated financial impact in Tableau.'],
   'f1-kimi-antonelli': ['Formula 1 · Tracking Kimi Antonelli', 'Python pipeline that consolidates 132 Formula 1 results across six Grands Prix and compares race positions and points.'],
   'model-fitness-churn': ['Customer Churn Prediction and Retention', 'Classification and clustering models that identify Model Fitness customers at risk of leaving.'],
@@ -29,6 +31,7 @@ const categories: Record<string, string> = {
   'Machine Learning': 'Aprendizaje automático',
   'Business Analytics': 'Análisis de negocios',
   'Data Engineering': 'Ingeniería de datos',
+  'Mechatronics Engineering': 'Ingeniería mecatrónica',
 };
 const categoryLabel = (value: string) => t(categories[value] ?? value, value);
 const filters = pageData.filters.map(filter => ({
@@ -44,6 +47,7 @@ const localizedProjects = projectsData.map(project => ({
 const projectsForScript = localizedProjects.map((p) => ({
   ...p,
   link: projectsRaw.find(raw => raw.slug === p.slug)?.link ?? projectsRaw.find(raw => raw.slug === p.slug)?.Link,
+  linkedin: projectsRaw.find(raw => raw.slug === p.slug)?.linkedin,
   showcase: projectsRaw.find(raw => raw.slug === p.slug)?.showcase,
   dashboard: projectsRaw.find(raw => raw.slug === p.slug)?.dashboard,
   featuredImage: p.featuredImage ? withBase(p.featuredImage) : p.featuredImage,
@@ -204,7 +208,7 @@ const projectsForScript = localizedProjects.map((p) => ({
     const el = document.getElementById('projects-data') as HTMLElement | null;
     const projects: {
       title: string; company: string; category: string; categoryLabel: string; description: string;
-      tags: string[]; link: string; showcase?: string; dashboard?: string; icon: string;
+      tags: string[]; link: string; linkedin?: string; showcase?: string; dashboard?: string; icon: string;
       featuredImage?: string; backgroundImage?: string; colorIcon?: string;
     }[] = el ? JSON.parse(el.textContent ?? '[]') : [];
 
@@ -308,7 +312,7 @@ const projectsForScript = localizedProjects.map((p) => ({
       const secondaryLink = document.getElementById('project-modal-secondary-link') as HTMLAnchorElement;
       const secondaryText = document.getElementById('project-modal-secondary-text') as HTMLElement;
       const english = document.documentElement.lang === 'en';
-      const primaryUrl = p.showcase || p.link;
+      const primaryUrl = p.showcase || p.link || p.linkedin;
       const secondaryUrl = p.showcase ? p.link : p.dashboard;
 
       modalLink.style.display = primaryUrl ? 'flex' : 'none';
@@ -316,7 +320,9 @@ const projectsForScript = localizedProjects.map((p) => ({
         modalLink.href = primaryUrl;
         modalLinkTx.textContent = p.showcase
           ? (english ? 'View project on No Country' : 'Ver proyecto en No Country')
-          : (english ? 'View on GitHub' : 'Ver en GitHub');
+          : p.linkedin
+            ? (english ? 'View projects on LinkedIn' : 'Ver proyectos en LinkedIn')
+            : (english ? 'View on GitHub' : 'Ver en GitHub');
       } else {
         modalLink.removeAttribute('href');
       }
