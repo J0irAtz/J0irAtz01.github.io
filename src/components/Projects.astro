@@ -185,6 +185,10 @@ const projectsForScript = localizedProjects.map((p) => ({
     <span id="project-modal-secondary-text" class="font-display uppercase tracking-[2px] font-semibold">{t("Ver en Tableau Public", "View on Tableau Public")}</span>
     <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" set:html={icons['external-link']} />
   </a>
+  <a id="project-modal-showcase-dashboard" target="_blank" rel="noopener noreferrer" class="modal-cta" style="display: none; margin-top: 0.75rem;">
+    <span class="font-display uppercase tracking-[2px] font-semibold">{t("Ver en Tableau Public", "View on Tableau Public")}</span>
+    <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" set:html={icons['external-link']} />
+  </a>
   <p id="project-modal-no-link" class="modal-no-link hidden font-mono">{t("Enlace público no disponible.", "Public link unavailable.")}</p>
 </Modal>
 
@@ -325,6 +329,14 @@ const projectsForScript = localizedProjects.map((p) => ({
           : (english ? 'View on Tableau Public' : 'Ver en Tableau Public');
       } else {
         secondaryLink.removeAttribute('href');
+      }
+      const dashboardLink = document.getElementById('project-modal-showcase-dashboard') as HTMLAnchorElement;
+      if (p.showcase && p.dashboard) {
+        dashboardLink.href = p.dashboard;
+        dashboardLink.style.display = 'flex';
+      } else {
+        dashboardLink.removeAttribute('href');
+        dashboardLink.style.display = 'none';
       }
       modalNoLink.style.display = primaryUrl || secondaryUrl ? 'none' : 'block';
 

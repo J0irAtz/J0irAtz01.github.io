@@ -25,6 +25,7 @@
     ],
     "description": "Como analista de datos del Team 32, diseñé el esquema de PostgreSQL para Benchmark y Calculadora, documenté consultas SQL parametrizadas para la API y definí los KPIs. Para el Demo Day preparé datos de demostración con Python y los visualicé en Tableau para mostrar capacidad ociosa, niveles de madurez e impacto económico estimado.",
     "showcase": "https://www.nocountry.tech/showcase/simulacion-laboral-julio-2026/team-32",
+    "dashboard": "https://public.tableau.com/app/profile/jair.eduardo.alfaro.ahuatzin/viz/AI_Infrastructure_Benchmark_Dashboard/Dashboard1",
     "link": "https://github.com/No-Country-simulation/No-Country-simulation-S07-26-Team-32-AI-Infrastructure_Backend"
   },
   {
