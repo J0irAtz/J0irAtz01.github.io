@@ -3,6 +3,7 @@ import { portfolioLocale } from '@/lib/portfolioLocale';
 const { local, t } = portfolioLocale(Astro.url.pathname);
 import heroData from '@/data/home/hero.json';
 import { icons } from '@/lib/icons';
+import { withBase } from '@/lib/assetPath';
 ---
 
 <section
@@ -14,7 +15,8 @@ import { icons } from '@/lib/icons';
   <!-- Subtle top accent line -->
   <div class="absolute top-0 left-0 right-0 h-px" style="background: linear-gradient(90deg, transparent, var(--color-primary), transparent);"></div>
 
-  <div class="relative z-10 w-full max-w-5xl mx-auto px-6 lg:px-12 pt-10 sm:pt-16 xl:pt-28 pb-2 xl:pb-28">
+  <div class="hero-layout relative z-10 w-full mx-auto px-6 lg:px-12 py-10 sm:py-16 xl:py-24">
+    <div class="min-w-0">
 
     <!-- Eyebrow -->
     <div class="flex items-center gap-3 mb-6 animate-fade-in">
@@ -51,7 +53,7 @@ import { icons } from '@/lib/icons';
 
     <!-- CTAs -->
     <div
-      class="flex flex-wrap gap-4 mb-2 xl:mb-16 animate-slide-up"
+      class="flex flex-wrap gap-4 animate-slide-up"
       style="animation-delay: 0.2s; opacity: 0; animation-fill-mode: forwards;"
     >
       {heroData.ctas.map((cta) => cta.style === 'primary' ? (
@@ -74,27 +76,45 @@ import { icons } from '@/lib/icons';
       ))}
     </div>
 
-    <!-- Stats row
-    <div
-      class="grid grid-cols-2 sm:grid-cols-4 gap-0 animate-slide-up border border-site-border"
-      style="animation-delay: 0.3s; opacity: 0; animation-fill-mode: forwards;"
-    >
-      {[
-        { value: "99.9%", label: "Uptime SLA" },
-        { value: "< 1hr", label: "Response Time" },
-        { value: "100%", label: "Human Support" },
-        { value: "24/7", label: "Monitoring" },
-      ].map((stat, i) => (
-        <div class={`px-6 py-4 ${i < 3 ? "border-r border-site-border" : ""} bg-navy-800`}>
-          <div class="text-2xl font-display font-bold uppercase tracking-wide" style="color: var(--color-primary);">{stat.value}</div>
-          <div class="text-xs font-mono text-site-muted mt-0.5 uppercase tracking-wider">{stat.label}</div>
-        </div>
-      ))}
     </div>
-    End Stats row -->
+    <img
+      class="hero-portrait"
+      src={withBase('/images/jair-alfaro-portrait.webp')}
+      alt={t('Retrato de Jair Alfaro con la ciudad al fondo', 'Portrait of Jair Alfaro with the city in the background')}
+      width="800"
+      height="1280"
+      fetchpriority="high"
+      decoding="async"
+    />
   </div>
 </section>
 
-<!-- Gray band after hero
-<div class="site-band"></div>
- -->
+<style>
+  .hero-layout {
+    display: grid;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 5rem);
+    max-width: 78rem;
+  }
+
+  .hero-portrait {
+    display: block;
+    width: min(100%, 20rem);
+    height: auto;
+    justify-self: center;
+    border: 1px solid var(--color-border);
+    border-top-color: var(--color-primary);
+    border-radius: 0.5rem;
+  }
+
+  @media (min-width: 1200px) {
+    .hero-layout {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    }
+
+    .hero-portrait {
+      width: min(100%, 24rem);
+      justify-self: end;
+    }
+  }
+</style>
