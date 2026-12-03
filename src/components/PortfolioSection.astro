@@ -1,6 +1,7 @@
 ---
 import Layout from '@/layouts/Layout.astro';
 import Footer from '@/components/Footer.astro';
+import { withBase } from '@/lib/assetPath';
 import siteData from '@/data/global/site.json';
 import { portfolioLocale, whatsappHref, whatsappNumber } from '@/lib/portfolioLocale';
 
@@ -13,6 +14,37 @@ const services = [
   { path: 'ingenieria-mecatronica', title: t('Ingeniería mecatrónica', 'Mechatronics engineering'), body: t('Aplico mi formación en ingeniería a la automatización, el mantenimiento y la continuidad operativa.', 'I apply my engineering background to automation, maintenance, and operational continuity.'), skills: t('Diagnóstico de equipos, automatización y resolución de incidencias.', 'Equipment troubleshooting, automation, and incident resolution.') },
 ];
 const service = services.find(item => item.path === section);
+const examples: Record<string, { image: string; width: number; height: number; title: string; description: string; alt: string; href: string }> = {
+  'data-analysis-etl': {
+    image: 'etl', width: 1155, height: 490,
+    title: t('Fórmula 1 · Extracción de resultados', 'Formula 1 · Race results pipeline'),
+    description: t('Fragmento del extractor en Python que consulta FastF1, selecciona columnas y consolida los resultados de cada carrera.', 'Python excerpt that queries FastF1, selects columns and combines results from each race.'),
+    alt: t('Código Python del extractor de Fórmula 1 con FastF1 y pandas', 'Formula 1 extraction code in Python using FastF1 and pandas'),
+    href: 'https://github.com/J0irAtz/Portfolio-Data-Analysis/blob/main/f1-antonelli/extractor_temporada.py',
+  },
+  'machine-learning': {
+    image: 'ml', width: 1050, height: 722,
+    title: t('Retención de clientes · Segmentación', 'Customer retention · Segmentation'),
+    description: t('Dendrograma del notebook de predicción de abandono, usado para explorar cómo se agrupan los clientes.', 'Dendrogram from the churn prediction notebook, used to explore how customers cluster.'),
+    alt: t('Dendrograma de agrupamiento jerárquico del proyecto de retención', 'Hierarchical clustering dendrogram from the retention project'),
+    href: 'https://github.com/J0irAtz/Portfolio-Data-Analysis/blob/main/An%C3%A1lisis%20de%20Retenci%C3%B3n%20y%20Predicci%C3%B3n%20de%20Churn.ipynb',
+  },
+  'business-intelligence': {
+    image: 'bi', width: 1050, height: 724,
+    title: t('No Country · Tablero de infraestructura', 'No Country · Infrastructure dashboard'),
+    description: t('Vista del tablero en Tableau con capacidad ociosa, niveles de madurez e impacto económico estimado.', 'Tableau dashboard showing idle capacity, maturity levels and estimated financial impact.'),
+    alt: t('Tablero de infraestructura de IA con indicadores y gráficas en Tableau', 'Tableau AI infrastructure dashboard with KPIs and charts'),
+    href: 'https://public.tableau.com/app/profile/jair.eduardo.alfaro.ahuatzin/viz/AI_Infrastructure_Benchmark_Dashboard/Dashboard1',
+  },
+  'ingenieria-mecatronica': {
+    image: 'ku', width: 1050, height: 591,
+    title: t('TvMexiquense · Instalación de antena KU', 'TvMexiquense · KU antenna installation'),
+    description: t('Diapositiva de la presentación final con una foto de la antena instalada y una comparación entre las bandas KU y C.', 'Final presentation slide showing the installed antenna and comparing the KU and C bands.'),
+    alt: t('Fotografía de la antena KU instalada en TvMexiquense y diagrama de banda C', 'Photo of the KU antenna installed at TvMexiquense and a C-band diagram'),
+    href: 'https://drive.google.com/file/d/1NgQaQNrwbZUBvPSph384BtwE-Hl-esJc/view?usp=sharing',
+  },
+};
+const example = service && examples[service.path];
 const info: Record<string, [string, string]> = {
   about: [t('Sobre mí', 'About me'), t('Soy ingeniero mecatrónico y analista de datos en Toluca, México. Trabajo con catálogos de autopartes y datos deportivos. Mi experiencia incluye validar registros, definir indicadores y crear tableros.', 'I am a mechatronics engineer and data analyst based in Toluca, Mexico. I work with automotive parts catalogs and sports data. My experience includes validating records, defining metrics, and building dashboards.')],
   contact: [t('Contacto', 'Contact'), t('Escríbeme por WhatsApp o correo para hablar de proyectos y oportunidades profesionales.', 'Message me on WhatsApp or by email to discuss projects and career opportunities.')],
@@ -47,6 +79,19 @@ const [title, description] = service ? [service.title, service.body] : info[sect
     )}
     {(section === 'about' || section === '404' || service) && (
       <a class="text-site-green underline" href={local('/projects')}>{t('Ver proyectos', 'View projects')} →</a>
+    )}
+    {example && (
+      <figure class="mt-10 overflow-hidden rounded-lg border border-site-border bg-site-surface">
+        <a class="block" href={example.href} target="_blank" rel="noopener noreferrer"
+          aria-label={`${t('Abrir proyecto', 'Open project')}: ${example.title}`}>
+          <img class="block h-auto w-full" src={withBase(`/images/service-evidence/${example.image}.webp`)}
+            width={example.width} height={example.height} alt={example.alt} loading="lazy" decoding="async" />
+        </a>
+        <figcaption class="border-t border-site-border px-5 py-4 sm:px-6">
+          <h2 class="font-display text-xl text-site-text">{example.title}</h2>
+          <p class="mt-2 text-sm leading-relaxed text-site-text-muted">{example.description}</p>
+        </figcaption>
+      </figure>
     )}
   </section>
   <Footer />
